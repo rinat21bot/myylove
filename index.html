@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя ❤️</title>
+
+<link rel="icon" type="image/svg+xml"
+href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>❤️</text>
+</svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+height:100vh;
+background:linear-gradient(135deg,#ff5f6d,#ffc371,#ff9a9e);
+background-size:300% 300%;
+animation:bg 12s ease infinite;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Montserrat',sans-serif;
+color:#fff;
+overflow:hidden
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.vaf {
+    color: brown;
+    font-size: 40px;
+}
+
+.card{
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(20px);
+border-radius:30px;
+padding:40px;
+max-width:420px;
+text-align:center;
+animation:show 1.4s ease
+}
+
+@keyframes show{
+from{opacity:0;transform:scale(.85)}
+to{opacity:1;transform:scale(1)}
+}
+
+h1,h2{
+font-family:'Playfair Display',serif;
+font-weight:600;
+letter-spacing:.5px
+}
+
+h2{font-size:26px;margin-bottom:10px}
+
+p{
+font-size:16px;
+line-height:1.6;
+color:rgba(255,255,255,.9)
+}
+
+button{
+margin-top:30px;
+padding:14px 36px;
+border:none;
+border-radius:50px;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:#fff;
+font-size:15px;
+font-weight:500;
+cursor:pointer;
+animation:pulse 1.8s infinite
+}
+
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+.hidden{display:none}
+
+.photo{
+width:100%;
+border-radius:24px;
+margin:24px 0;
+box-shadow:0 20px 45px rgba(0,0,0,.35);
+animation:photo 2s ease
+}
+
+@keyframes photo{
+from{opacity:0;transform:scale(1.15)}
+to{opacity:1;transform:scale(1)}
+}
+
+.text span{
+display:block;
+opacity:0;
+margin-top:6px;
+font-size:15px;
+line-height:1.4;
+color:rgba(255,255,255,.95);
+animation:text 1s forwards
+}
+
+
+.text span:nth-child(1){animation-delay:.6s}
+.text span:nth-child(2){animation-delay:1.6s}
+.text span:nth-child(3){animation-delay:2.6s}
+.text span:nth-child(4){animation-delay:3.6s}
+.text span:nth-child(5){animation-delay:4.6s}
+
+@keyframes text{to{opacity:1}}
+
+.heart{
+position:absolute;
+color:rgba(255,255,255,.6);
+font-size:18px;
+animation:float 6s linear infinite
+}
+
+@keyframes float{
+from{transform:translateY(100vh)}
+to{transform:translateY(-10vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="start">
+<h1>Для тебя ❤️</h1>
+<p>
+Эта открыточка именно для тебя.<br></p>
+<button onclick="openCard()">Открыть</button>
+</div>
+
+<div class="card hidden" id="main">
+<h1 class="vaf">С 14 февраля</h1>
+
+<img src="photo1.jpg" class="photo">
+
+<div class="text">
+<span>Ты изумительно красивая леди.</span>
+<span>С тобой я чувствую себя комфортно.</span>
+<span>Каждая мысль о тебе делает мой день теплее.</span>
+<span>Даже расстояние не мешает чувствовать тебя рядом.</span>
+<span>Я правда очень люлю тебя ❤️</span>
+</div>
+</div>
+
+<script>
+function openCard(){
+document.getElementById('start').style.display='none'
+document.getElementById('main').style.display='block'
+for(let i=0;i<22;i++){
+let h=document.createElement('div')
+h.className='heart'
+h.innerHTML='❤'
+h.style.left=Math.random()*100+'vw'
+h.style.animationDuration=3+Math.random()*3+'s'
+document.body.appendChild(h)
+setTimeout(()=>h.remove(),6000)
+}
+}
+</script>
+
+</body>
+</html>
